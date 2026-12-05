@@ -1,0 +1,244 @@
+.work__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.work__item {
+  display: flex;
+}
+
+.work__name {
+  font-size: 1.12rem;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.work__text {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.work__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+/* Work at the company: four cards with an icon tile */
+@media (prefers-reduced-motion: reduce) {
+  .private-card::before {
+    transition: none;
+  }
+}
+
+.work__grid--private {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.private-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-5) var(--space-5) var(--space-5);
+  overflow: hidden;
+}
+
+/* A thin accent line that grows in on hover */
+.private-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--violet), var(--cyan));
+  transform: scaleX(0.18);
+  transform-origin: left;
+  transition: transform 600ms var(--ease-out);
+}
+
+.private-card:hover {
+  --lift: -4px;
+  box-shadow: var(--shadow-md);
+  background: var(--bg-card-hover);
+}
+
+.private-card:hover::before {
+  transform: scaleX(1);
+}
+
+.private-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-1);
+}
+
+.private-card__icon {
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: var(--radius-md);
+  color: var(--accent);
+  border: 1px solid var(--border-strong);
+  background:
+    radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, var(--violet) 26%, transparent), transparent 70%),
+    radial-gradient(120% 120% at 100% 100%, color-mix(in srgb, var(--cyan) 20%, transparent), transparent 70%),
+    var(--bg-elev);
+  transition: transform var(--dur-med) var(--ease-spring);
+}
+
+.private-card__icon svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.private-card:hover .private-card__icon {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.private-card__num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.private-card .work__text {
+  margin-bottom: var(--space-2);
+}
+
+/* Public work: plain cards that link to the repository */
+.work__grid--public {
+  margin-top: var(--space-5);
+}
+
+/* Five projects: the first one is featured across the full width, the other four sit in a 2 x 2 grid */
+@media (min-width: 641px) {
+  .work__grid--public > li:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 981px) {
+  .work__grid--public {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .work__grid--public > li:first-child .public-card {
+    flex-direction: row;
+  }
+  .work__grid--public > li:first-child .public-card__shot {
+    flex: 0 0 56%;
+    aspect-ratio: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--border);
+  }
+  .work__grid--public > li:first-child .public-card__body {
+    justify-content: center;
+    padding: var(--space-6);
+  }
+}
+
+.public-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+}
+
+.public-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+/* Real screenshot of the app, cropped to 16:10; it zooms a little on hover */
+.public-card__shot {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elev);
+}
+
+.public-card__shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 700ms var(--ease-out);
+}
+
+.public-card__shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 60%, color-mix(in srgb, var(--bg) 35%, transparent));
+}
+
+.public-card:hover .public-card__shot img {
+  transform: scale(1.045);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-card:hover .public-card__shot img {
+    transform: none;
+  }
+}
+
+.public-card:hover {
+  --lift: -4px;
+  box-shadow: var(--shadow-md);
+  background: var(--bg-card-hover);
+}
+
+.public-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  margin-top: var(--space-2);
+  min-height: 2.75rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.public-card__link svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.public-card__arrow {
+  transition: transform var(--dur-med) var(--ease-spring);
+}
+
+.public-card__link:hover .public-card__arrow,
+.public-card__link:focus-visible .public-card__arrow {
+  transform: translateX(4px);
+}
+
+@media (max-width: 980px) {
+  .work__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .work__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

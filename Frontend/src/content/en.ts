@@ -1,0 +1,388 @@
+import type { Content } from './types'
+
+export const en: Content = {
+  meta: {
+    title: 'Hasan Hüseyin Tayap · AI Engineer',
+    description:
+      'AI engineer building LLM agents and computer vision systems, and taking them to production. Computer engineering graduate of Eskişehir Technical University.',
+  },
+  ui: {
+    skipToContent: 'Skip to content',
+    themeToLight: 'Switch to light theme',
+    themeToDark: 'Switch to dark theme',
+    langLabel: 'Language',
+    present: 'Present',
+    loadPlayer: 'Play',
+    loadPlayerHint: 'Loads the player from the streaming service',
+    openOn: 'Listen on',
+    backToTop: 'Back to top',
+    languagesLabel: 'Languages',
+    mainNav: 'Main navigation',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+  },
+  nav: [
+    { id: 'about', label: 'About' },
+    { id: 'focus', label: 'What I do' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'work', label: 'Work' },
+    { id: 'stack', label: 'Stack' },
+    { id: 'offduty', label: 'Off duty' },
+    { id: 'contact', label: 'Contact' },
+  ],
+  hero: {
+    eyebrow: 'AI engineer · agents and computer vision',
+    name: 'Hasan Hüseyin Tayap',
+    roles: ['AI Engineer', 'Agentic AI Developer', 'Computer Vision & Industrial AI', 'Full Stack Developer'],
+    tagline:
+      'I build LLM agents and computer vision systems, and I stay with them until they run in production: from a PLC on a factory line to Google Cloud Run.',
+    primaryCta: { label: 'See what I do', href: '#focus' },
+    secondaryCta: { label: 'Get in touch', href: '#contact' },
+    chips: ['Agents · RAG · evals', 'YOLO · OCR · anomaly detection', 'Jetson Orin NX · edge', 'Docker · CI/CD · cloud'],
+  },
+  about: {
+    title: 'About',
+    paragraphs: [
+      'I like AI as a working system, not a demo. I graduated in Computer Engineering from Eskişehir Technical University in 2023, and today I am the AI engineer in a company’s business development team.',
+      'I started out building systems for industry: software that talks to PLCs over Modbus, interfaces for I/O cards, cameras that find the defective part on a production line. On a line there is no such thing as “almost working”, and I brought that habit to LLM agents.',
+      'Now I own the whole job, from finding the need to putting it live: assistants that answer customer questions, agent teams for content and SEO, and solutions that connect processes and the ERP. The apps run on Google Cloud Run.',
+      'At university I founded the software community and served as its president. Away from the desk I ride my motorcycle, photograph sunrises and play guitar.',
+    ],
+    facts: [
+      { label: 'Based in', value: 'Türkiye' },
+      { label: 'Graduated', value: 'B.Sc. Computer Engineering, Eskişehir Technical University, 2023' },
+      { label: 'Working in', value: 'AI engineering and business development' },
+    ],
+    languages: [
+      { name: 'Turkish', level: 'Native', score: 5 },
+      { name: 'English', level: 'C1', score: 4 },
+      { name: 'German', level: 'A2', score: 2 },
+    ],
+  },
+  visuals: {
+    terminal: {
+      title: 'agents — demo run',
+      command: 'python run.py "ship the feature"',
+      steps: [
+        { agent: 'planner', text: 'breaks the task into small steps' },
+        { agent: 'researcher', text: 'reads the docs and the codebase' },
+        { agent: 'coder', text: 'writes the change and its tests' },
+        { agent: 'reviewer', text: 'checks it against the goal, asks for one fix' },
+      ],
+      done: 'done: tests pass, ready to merge',
+    },
+    pipeline: {
+      title: 'From camera to dashboard',
+      steps: [
+        { label: 'Sense', items: ['Cameras', 'MJPEG streams', 'PLC: Modbus TCP', 'Profinet / Siemens S7'], output: 'frames · registers' },
+        { label: 'Think', items: ['YOLO detection', 'Agents with tools', 'Anomaly detection', 'PaddleOCR', 'Vision-language models'], output: 'boxes · text · actions' },
+        { label: 'Serve', items: ['FastAPI', 'Uvicorn', 'WebSocket', 'Pydantic'], output: 'JSON · events' },
+        { label: 'Store', items: ['SQLite', 'MySQL', 'MS SQL Server'], output: 'rows' },
+        { label: 'Show', items: ['React + Vite', 'Flutter', 'React Native + Expo'], output: 'views' },
+      ],
+    },
+  },
+  focus: {
+    title: 'What I do',
+    intro: 'Five areas that fit together, from the model all the way to the meeting room.',
+    areas: [
+      {
+        id: 'agents',
+        title: 'LLM applications, agents & generative AI',
+        summary: 'Agents with a job description: they call tools, read the right documents and get measured.',
+        points: [
+          'Tool and function calling: agents that call code, APIs and databases',
+          'RAG and vector databases: answers grounded in the right documents',
+          'Prompt and context engineering, including prompt optimization',
+          'Evals and guardrails: measuring what an agent produces and keeping it inside limits',
+          'Multi-agent systems and generative AI for text and video',
+          'Providers: Claude, OpenAI, Gemini',
+        ],
+      },
+      {
+        id: 'vision',
+        title: 'Computer vision & edge AI',
+        summary: 'From a camera frame to a decision on the line, running on the device itself.',
+        points: [
+          'Object detection (YOLO), OCR (PaddleOCR), anomaly detection and vision-language models',
+          'CNN models I train myself, for example for defect detection and handwritten digit recognition',
+          'Modbus TCP, Profinet and Siemens S7 PLCs, camera streams over MJPEG and WebSocket',
+          'Optimizing models to run locally on NVIDIA Jetson Orin NX instead of in the cloud',
+        ],
+      },
+      {
+        id: 'production',
+        title: 'Production',
+        summary: 'A model is only finished when it runs somewhere other than my laptop.',
+        points: [
+          'Docker for packaging and deploying',
+          'CI/CD with GitHub Actions',
+          'Running apps on Google Cloud Run, plus AWS and Azure',
+          'Monitoring and logging once it is live',
+          'Tests with pytest and Playwright',
+        ],
+      },
+      {
+        id: 'backend',
+        title: 'Backend & apps',
+        summary: 'Everything around the model: the API, the database, the screen.',
+        points: [
+          'Python services with FastAPI and SQLAlchemy',
+          'MySQL, MS SQL Server and SQLite',
+          'React, Vite and TypeScript interfaces',
+          'Flutter and React Native apps, Qt and .NET desktop tools',
+        ],
+      },
+      {
+        id: 'bizdev',
+        title: 'Business development',
+        summary: 'Finding the problem worth solving before writing a line of code.',
+        points: [
+          'Finding where AI actually helps a company: customer support, marketing and SEO, content',
+          'Running business development processes end to end, including the ERP',
+          'Turning a business need into a scoped plan',
+          'Carrying the plan through to delivery, engineering included',
+        ],
+      },
+    ],
+  },
+  experience: {
+    title: 'Experience',
+    intro: 'From industrial automation to LLM agents. The tools changed, the standard did not: it has to work in production.',
+    jobs: [
+      {
+        role: 'Artificial Intelligence Engineer',
+        org: 'Çetin Family',
+        period: 'Jun 2026 – Present',
+        kind: 'work',
+        points: [
+          'AI engineer in the business development team: finds where AI can take repetitive work off people, builds it and carries it into daily use.',
+          'Delivered so far: assistants that answer customer questions, agent setups for SEO and content, and AI-assisted video production. Also owns business processes end to end, including the ERP.',
+        ],
+      },
+      {
+        role: 'AI Training Expert',
+        org: 'Scale AI',
+        period: 'Sep 2024 – Jan 2026',
+        kind: 'freelance',
+        points: ['Reviewed, corrected and validated AI model outputs across NLP and computer vision tasks.'],
+      },
+      {
+        role: 'Software & Automation Engineer',
+        org: 'Bilginoğlu Makine',
+        period: 'Feb 2025 – May 2025',
+        kind: 'work',
+        points: [
+          'Built a .NET desktop quality control application for production automation and monitoring.',
+          'Hands-on work with PLC programming, ladder logic, industrial communication and automation workflows.',
+          'Worked on electrical and electronic systems, bridging software and hardware in real industrial projects.',
+        ],
+      },
+      {
+        role: 'Software Engineer',
+        org: 'Inovako',
+        period: 'Aug 2024 – Jan 2025',
+        kind: 'work',
+        points: [
+          'Developed AI and computer vision based anomaly detection and quality control for industrial processes.',
+          'Implemented PLC communication with Python and Modbus on Linux for automation and data exchange.',
+          'Built real-time computer vision systems for image processing and defect detection.',
+          'Developed full-stack applications with React frontends and scalable backend services.',
+        ],
+      },
+      {
+        role: 'Software Engineer',
+        org: 'Event Gates',
+        period: 'Aug 2023 – Jun 2024',
+        kind: 'work',
+        points: [
+          'Developed Python/Qt desktop interfaces for monitoring and controlling I/O cards in automation systems.',
+          'Built a system health monitoring API with automated status checks and email notifications on Linux.',
+          'Integrated and optimized open-source anomaly detection solutions for real-time applications.',
+        ],
+      },
+      {
+        role: 'Artificial Intelligence Intern',
+        org: 'Anot Group',
+        period: 'Aug 2022 – Sep 2022',
+        kind: 'intern',
+        points: [
+          'Built a deep learning anomaly detection system that finds irregular patterns and defects, including a project that detects defective oven buttons with image processing and a CNN.',
+          'Learned PLC fundamentals: control logic and industrial automation basics.',
+        ],
+      },
+      {
+        role: 'Game Developer Intern',
+        org: 'Tunga Games',
+        period: 'Jul 2022 – Aug 2022',
+        kind: 'intern',
+        points: ['Developed hyper-casual mobile games with Unity, focused on gameplay, optimization and user experience.'],
+      },
+    ],
+  },
+  education: {
+    title: 'Education & community',
+    schools: [
+      {
+        school: 'Eskişehir Technical University',
+        degree: 'B.Sc. Computer Engineering',
+        period: '2019 – 2023',
+        status: 'Graduated 2023',
+        highlights: [
+          'Founded the ESTÜ Software Community and served as its president',
+          'Built a TÜBİTAK-supported AI project: soil nutrient detection with image processing and a CNN',
+          'Deep learning coursework, including real-time handwritten digit recognition',
+        ],
+      },
+      {
+        school: 'Tofaş Science High School',
+        degree: 'Science high school',
+        status: 'Graduated',
+      },
+    ],
+    communitiesTitle: 'Communities',
+    communities: [
+      { name: 'ESTÜ Software Community', role: 'Founder & president', period: 'Oct 2022 – Sep 2023' },
+      { name: 'Global AI Hub', role: 'Member', period: 'Mar 2022 – Aug 2023' },
+      { name: 'ESTÜ UAV', role: 'Software crew member', period: 'Oct 2022 – Jan 2023' },
+      { name: 'ESTÜ Civil Aviation Community', role: 'Member', period: 'Jan 2022 – Oct 2022' },
+    ],
+    academicProjectsTitle: 'Academic projects',
+    academicProjects: [
+      {
+        name: 'Soil Tester',
+        text: 'An AI project supported by TÜBİTAK that detects soil nutrients with image processing and a CNN.',
+        tags: ['Image processing', 'CNN', 'TÜBİTAK'],
+      },
+      {
+        name: 'Realtime Handwritten Digit Recognition',
+        text: 'A deep learning project from the Introduction to Deep Learning course that recognizes handwritten digits in real time and from drawings.',
+        tags: ['CNN', 'MNIST', 'Python'],
+        href: 'https://github.com/DeveloperHHT/Realtime-Handwritten-Digit-Recognition',
+      },
+    ],
+  },
+  privateWork: {
+    title: 'Enterprise systems',
+    intro: 'Some of the systems in active use at companies, developed under my responsibility.',
+    projects: [
+      {
+        title: 'AI-powered customer service',
+        icon: 'chat',
+        text: 'LLM-based system that answers customer questions from marketplaces and messaging channels. Response quality is checked automatically and prompts improve from feedback.',
+        tags: ['LLM', 'Prompt optimization', 'Evals', 'Omnichannel'],
+      },
+      {
+        title: 'Content and marketing automation',
+        icon: 'sparkles',
+        text: 'Generative AI pipelines that turn product photos into campaign visuals and videos, plus automated SEO analysis. Usage and cost are tracked per user.',
+        tags: ['Generative AI', 'Multi-agent', 'Video generation'],
+      },
+      {
+        title: 'Device and service management',
+        icon: 'devices',
+        text: 'Platform that monitors and manages company devices and internal services from one panel. Offers remote actions, alerts, reporting and role-based access.',
+        tags: ['FastAPI', 'React', 'Role-based access'],
+      },
+      {
+        title: 'ERP integration and process automation',
+        icon: 'workflow',
+        text: 'Applications that read from and write to the ERP, and workflows that replace manual steps. Covers requirements analysis through production rollout.',
+        tags: ['ERP', 'Process automation', 'Google Cloud Run'],
+      },
+    ],
+  },
+  publicWork: {
+    title: 'Open-source projects',
+    intro: 'Open-source work in document question answering, computer vision and full-stack applications.',
+    linkLabel: 'View code',
+    projects: [
+      {
+        title: 'RAG Document Assistant',
+        text: 'Answers questions over your own documents and shows the passages behind every answer, or says so plainly when the documents do not cover it. Hybrid search, guardrails and a 36-question quality evaluation. Runs fully offline; Claude, OpenAI or Gemini are optional.',
+        tags: ['RAG', 'FastAPI', 'React'],
+        href: 'https://github.com/DeveloperHHT/RAG-Document-Assistant',
+        image: 'rag-document-assistant',
+        imageAlt: 'The assistant answering a question about a coffee machine, with the numbered source passages below the answer',
+      },
+      {
+        title: 'Defect Detection using Deep Learning',
+        text: 'A CNN that classifies photos of metal buttons as OK or defective, with the metrics and figures needed to judge the results.',
+        tags: ['TensorFlow', 'CNN'],
+        href: 'https://github.com/DeveloperHHT/Defect-Detection-using-Deep-Learning',
+        image: 'defect-detection',
+        imageAlt: 'Results page with counts of good and defective parts and a grid of checked metal button photos',
+      },
+      {
+        title: 'Realtime Handwritten Digit Recognition',
+        text: 'A CNN trained on MNIST that reads 99.1\u00a0% of the test digits correctly. Draw a digit with the mouse, show one to a webcam or load image files.',
+        tags: ['TensorFlow', 'OpenCV'],
+        href: 'https://github.com/DeveloperHHT/Realtime-Handwritten-Digit-Recognition',
+        image: 'digit-recognition',
+        imageAlt: 'A hand-drawn nine on a canvas, read as 9 with a confidence bar for every digit',
+      },
+      {
+        title: 'RestaurantApp',
+        text: 'A restaurant reservation system. Guests book in four steps; the team manages reservations, tables and the menu from an admin panel. Double bookings are prevented on the server. Turkish and English.',
+        tags: ['FastAPI', 'React'],
+        href: 'https://github.com/DeveloperHHT/RestaurantApp',
+        image: 'restaurantapp',
+        imageAlt: 'Home page of a restaurant with a quick reservation card',
+      },
+      {
+        title: 'Denpointment',
+        text: 'A dental appointment system built with Flask, developed together with its original author. Adds a layered backend, a redesigned interface, tests and documentation.',
+        tags: ['Flask', 'MySQL / SQLite'],
+        href: 'https://github.com/DeveloperHHT/Denpointment',
+        image: 'denpointment',
+        imageAlt: 'Dentist dashboard in the dark theme with today\u2019s schedule',
+      },
+    ],
+  },
+  stack: {
+    title: 'Stack',
+    groups: [
+      { name: 'LLMs & agents', items: ['Claude', 'OpenAI', 'Gemini', 'Hugging Face'] },
+      { name: 'ML, vision & edge', items: ['Python', 'PyTorch', 'TensorFlow', 'OpenCV', 'scikit-learn', 'Pandas', 'NumPy', 'NVIDIA', 'Raspberry Pi'] },
+      { name: 'Backend & data', items: ['FastAPI', 'Flask', 'Java', 'C#', '.NET', 'MySQL', 'MS SQL Server', 'SQLite', 'SQLAlchemy'] },
+      { name: 'Frontend, mobile & games', items: ['React', 'TypeScript', 'Flutter', 'Qt', 'Unity'] },
+      { name: 'Cloud, DevOps & testing', items: ['Docker', 'GitHub Actions', 'AWS', 'Azure', 'Google Cloud Run', 'Linux', 'Git', 'pytest', 'Playwright'] },
+    ],
+  },
+  music: {
+    title: 'Off duty',
+    intro: 'I play guitar and sing. Singles and covers are on Spotify, Apple Music, YouTube Music and YouTube.',
+    tracks: [
+      { title: 'Kız Kulesi', slug: 'kiz-kulesi', spotifyId: '1u8Ge4sbeYH65RIBmIKQqa' },
+      { title: 'Yarım', slug: 'yarim', spotifyId: '4BSlgtbFsNd5He26h6NNpC' },
+      { title: 'Düş Sen De', slug: 'dus-sen-de', spotifyId: '6FWi3PS2Ji3APJ3GfJs1qg' },
+      { title: 'İlkbahar', slug: 'ilkbahar', spotifyId: '7LbPxI0BDMOIDQjhsYLdi0' },
+      { title: 'Kalmadı İnandığım', slug: 'kalmadi-inandigim', spotifyId: '7dRnLwBbABxaNKZdaZOtH8' },
+    ],
+    platforms: [
+      { label: 'Spotify', href: 'https://open.spotify.com/artist/1ESLAOiHre7ZBbjbfFN3VS' },
+      { label: 'Apple Music', href: 'https://music.apple.com/us/artist/1763636919' },
+      { label: 'YouTube Music', href: 'https://music.youtube.com/channel/UCIdkSGXDtUf8nURZkIJaT8w' },
+      { label: 'YouTube', href: 'https://youtube.com/@hasanhuseyintayap' },
+    ],
+  },
+  ride: {
+    title: 'On the road',
+    text: 'Weekends belong to the open road: long routes, short escapes and plenty of sunrises. The journeys and the moments along the way are shared on Instagram.',
+    instagram: { label: '@bikerandvibes', href: 'https://instagram.com/bikerandvibes' },
+    photography: {
+      title: 'Behind the lens',
+      text: 'I photograph nature and landscapes, drawn most to sunrise and sunset, when the light is at its softest.',
+      link: { label: '@hhtthephotographer', href: 'https://instagram.com/hhtthephotographer' },
+    },
+  },
+  contact: {
+    title: 'Let’s talk',
+    email: { label: 'Email', address: 'contact@hasanhuseyintayap.com' },
+    text: 'Working on AI agents, computer vision, or both? I am glad to talk about projects and collaborations, in a team or on your own product. Email or LinkedIn both work. The code is on GitHub.',
+    links: [
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/hasanhuseyintayap/' },
+      { label: 'GitHub', href: 'https://github.com/DeveloperHHT' },
+    ],
+  },
+}
